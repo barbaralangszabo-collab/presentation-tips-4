@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6 Pillars of Engaging Public Speaking</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Set up the Calibri font globally */
+        body {
+            /* Using Calibri as the primary font, falling back to system sans-serif */
+            font-family: 'Calibri', 'Trebuchet MS', sans-serif; 
+            /* Light Blue Background Color: Very Pale Cyan */
+            background-color: #e0f7fa; 
+        }
+
+        /* --------------------------------------
+            CSS for 3D Card Flip Effect
+            -------------------------------------- */
+        .card-perspective {
+            perspective: 1000px;
+            height: 100%;
+        }
+
+        .card-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+            cursor: pointer;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+            border-radius: 0.75rem;
+        }
+        
+        .card-container:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+                        0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-container.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: inherit;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* UPDATED FRONT LIGHT BLUE (Harmonizes with body background) */
+        .card-front {
+            transform: rotateY(0deg);
+            background-color: #b2ebf2; /* slightly darker light blue */
+            border-bottom: 4px solid;
+            border-color: inherit;
+            color: #004d40; /* very dark teal text for contrast */
+        }
+
+        /* UPDATED BACK (Remains contrasting light orange/coral) */
+        .card-back {
+            transform: rotateY(180deg);
+            background-color: #ffedd5; /* light orange/peach */
+            color: #1f2937; /* dark text for contrast */
+            border: 1px solid #fb923c; /* soft orange border */
+        }
+
+        .icon-svg {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+
+    <div class="max-w-6xl mx-auto">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-[#004d40] mb-2">Mastering the Art of the Speech</h1>
+            <p class="text-xl text-[#00838f] font-medium">The 6 Pillars of Engaging Public Speaking (Inspired by the Video)</p>
+            <p class="mt-4 text-gray-600 max-w-3xl mx-auto">Click on any card to flip it and reveal the detailed tips!</p>
+        </header>
+
+        <main id="pillars-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-[250px]"></main>
+    </div>
+
+
+    <script>
+        const pillars = [
+            { id: 1, title: "The Icebreaker", subtitle: "Set the Scene (Appetizer)", content: "Grab attention instantly with a joke, a short personal story, or a surprising fact.", color: "border-teal-500", icon: "Mic", accent: "text-teal-500" },
+            { id: 2, title: "The Hook", subtitle: "Spark Curiosity", content: "Engage the audience with a bold statement or a question that makes them want more.", color: "border-rose-500", icon: "Sparkles", accent: "text-rose-500" },
+            { id: 3, title: "The Body", subtitle: "Clear Structure (Main Course)", content: "Organize thoughts logically with statistics, visuals, and examples.", color: "border-amber-500", icon: "BookOpen", accent: "text-amber-500" },
+            { id: 4, title: "The Interaction", subtitle: "Make it a Conversation", content: "Use questions and participation to keep the audience engaged.", color: "border-blue-500", icon: "Users", accent: "text-blue-500" },
+            { id: 5, title: "The Energizer", subtitle: "Control Pace & Body Language", content: "Vary tone, move with purpose, and maintain energy.", color: "border-green-500", icon: "Zap", accent: "text-green-500" },
+            { id: 6, title: "The Closer", subtitle: "Memorable Call to Action (Finale)", content: "End with a decisive point or compelling story.", color: "border-purple-500", icon: "CheckCircle", accent: "text-purple-500" }
+        ];
+
+        function getIconSvg(iconName, colorClass) {
+            let path = "";
+            switch(iconName) {
+                case "Mic":
+                    path = '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line>';
+                    break;
+                case "Sparkles":
+                    path = '<path d="M12 1v4m-3-1l3 3 3-3m-6 6l3 3 3-3m-6-6l3 3 3-3M2 12h4m14 0h-4M7.5 7.5l2 2m7 7l2 2m-11 0l-2 2"></path>';
+                    break;
+                case "BookOpen":
+                    path = '<path d="M2 17l4-2V2H2v15zM22 17l-4-2V2h4v15zM12 2v15"></path><path d="M6 17c0 2 1 3 4 3s4-1 4-3"></path>';
+                    break;
+                case "Users":
+                    path = '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path>';
+                    break;
+                case "Zap":
+                    path = '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>';
+                    break;
+                case "CheckCircle":
+                    path = '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline>';
+                    break;
+            }
+
+            return `
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" 
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" 
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" 
+                class="icon-svg ${colorClass}">
+                    ${path}
+                </svg>`;
+        }
+
+        function renderPillars() {
+            const grid = document.getElementById('pillars-grid');
+            grid.innerHTML = '';
+
+            pillars.forEach(pillar => {
+                const iconFront = getIconSvg(pillar.icon, pillar.accent);
+                const iconBack = getIconSvg(pillar.icon, 'text-orange-500');
+
+                const cardHtml = `
+                    <div class="card-perspective">
+                        <div id="pillar-${pillar.id}" class="card-container"
+                            onclick="this.classList.toggle('flipped');">
+                            
+                            <div class="card-face card-front ${pillar.color}">
+                                <div class="flex items-center space-x-4 mb-4">
+                                    <div class="w-12 h-12 flex items-center justify-center rounded-full bg-white">
+                                        ${iconFront}
+                                    </div>
+                                    <div>
+                                        <h2 class="text-xs font-semibold uppercase text-gray-700">${pillar.subtitle}</h2>
+                                        <p class="text-2xl font-bold mt-1">${pillar.title}</p>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 line-clamp-3">${pillar.content}</p>
+                                <div class="mt-4 text-right text-sm font-semibold text-[#00838f]">
+                                    Click to Flip →
+                                </div>
+                            </div>
+                            
+                            <div class="card-face card-back">
+                                <div class="mb-4">
+                                    <div class="flex items-center space-x-2 text-orange-500">
+                                        ${iconBack}
+                                        <h3 class="text-xl font-bold">${pillar.title}</h3>
+                                    </div>
+                                    <p class="text-sm text-gray-600 mt-1">${pillar.subtitle}</p>
+                                </div>
+                                <p class="text-lg font-medium">${pillar.content}</p>
+                                <div class="mt-auto pt-4 text-right text-sm font-semibold text-orange-600">
+                                    ← Back to Front
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                `;
+                grid.insertAdjacentHTML('beforeend', cardHtml);
+            });
+        }
+
+        window.onload = renderPillars;
+    </script>
+
+</body>
+</html>
